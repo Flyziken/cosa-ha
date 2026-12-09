@@ -45,7 +45,15 @@ jobs:
           python-version: '3.13'
       - name: Fetch exact published scenario preview
         run: |
-          curl --fail --silent --show-error --location --max-time 60 https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip -o "$RUNNER_TEMP/scenario-preview.zip"
+          for owner in Flyziken FlyzDev; do
+            if curl --fail --silent --show-error --location --max-time 60 "https://raw.githubusercontent.com/$owner/fixturekit/9b95ff53d9eec8abee2ba7206834d55d18fc627d/docs/downloads/fixturekit-scenario-preview-p1.zip" -o "$RUNNER_TEMP/scenario-preview.zip"; then
+              if printf '%s  %s\n' "5f5526174c47d7d9792a632841a9f1113e22f7dbbfc1bdeb3829b1c3d7bbca4e" "$RUNNER_TEMP/scenario-preview.zip" | sha256sum -c -; then
+                break
+              fi
+            fi
+            rm -f "$RUNNER_TEMP/scenario-preview.zip"
+          done
+          test -f "$RUNNER_TEMP/scenario-preview.zip"
           echo '5f5526174c47d7d9792a632841a9f1113e22f7dbbfc1bdeb3829b1c3d7bbca4e  scenario-preview.zip' > "$RUNNER_TEMP/scenario-preview.sha256"
           (cd "$RUNNER_TEMP" && sha256sum -c scenario-preview.sha256)
           python -m zipfile -e "$RUNNER_TEMP/scenario-preview.zip" "$RUNNER_TEMP/scenario-preview"
