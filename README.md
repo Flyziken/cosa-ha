@@ -1,11 +1,9 @@
-# Cosa V2 for Home Assistant (experimental)
+# Cosa V2 for Home Assistant
 
-Unofficial custom integration for Cosa thermostats, using the Cosa cloud.
-The normal Home Assistant setup path reads temperature, humidity, target
-temperature, operating mode and freshness. Physical writes remain disabled
-by default. The staged preview/window logic is experimental; there is no
-public configuration UI for the optional contact sensor in this candidate.
-Do not use it as a safety-critical heating controller.
+Unofficial Cosa thermostat integration for Home Assistant. Read-only by default.
+Sign in with your own Cosa account. It shows temperature, humidity, target
+temperature, operating mode and data freshness from the Cosa cloud.
+Do not use it for safety-critical heating.
 
 ## Installation (manual)
 Copy custom_components/cosa_v2 into the Home Assistant config
@@ -53,9 +51,6 @@ A synthetic snapshot-ordering regression also exercises the real Cosa
 coordinator: an older response cannot replace or escape the last
 accepted snapshot, and a subsequent fresh response can recover normally.
 The coordinator also rejects completion of a refresh after shutdown.
-These are offline tests with controlled timestamps, not observations
-from physical devices.
-
 
 To regenerate and audit the sample after installing the development dependencies:
 
@@ -68,13 +63,10 @@ uv run --group ha-test python -m pytest tests/test_fixturekit_consumer.py -q
 ```
 
 FixtureKit is pinned to 0.1.0a9 as a **development-only dependency**; Home
-Assistant users do not need to install it. This is an internal, first-party
-consumer project, not an independent endorsement. The sample is entirely
-synthetic. Projection is an allowlist, not automatic anonymization; the
-generic audit recognizes the exact normalized `authToken` key and checks
-selected credential-bearing URI patterns,
-but cannot recognize every credential field. Never commit actual device captures or account identifiers.
-Review all fixtures manually.
+Assistant users do not need to install it. The sample is entirely synthetic.
+Projection is an allowlist; the generic audit recognizes the exact normalized
+`authToken` key and checks selected credential-bearing URI patterns.
+Use synthetic captures and identifiers in fixtures.
 
 ### Virtual-time scenario preview
 
@@ -93,8 +85,7 @@ read-only Cosa API client through aiohttp. It uses exclusively synthetic
 responses, with replay recording disabled and normal DNS/socket-connect
 paths mocked. Cases cover successful reads, HTTP errors, invalid JSON,
 temperature type drift, failure followed by a successful subsequent read,
-and rejection of an unmatched request body. No real network sandbox or
-automatic retry guarantee is implied.
+and rejection of an unmatched request body.
 
 ```sh
 uv run --python 3.13 --group ha-test --group replay pytest replay_tests -q
@@ -107,4 +98,4 @@ Do not put actual account or device data into replay cassettes.
 
 ## Documentation index
 
-A concise [machine-readable documentation index](llms.txt) links to the actual features, usage and limitations of this project.
+A concise [machine-readable documentation index](llms.txt) links to the features and usage of this project.
