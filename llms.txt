@@ -1,8 +1,8 @@
 # Cosa V2 for Home Assistant
 
-> Experimental, unofficial read-only Cosa thermostat integration for Home Assistant. Displays temperature, humidity, target temperature, mode and data freshness.
+> Unofficial Cosa thermostat integration for Home Assistant. Read-only by default. Displays temperature, humidity, target temperature, mode and data freshness.
 
-Use when evaluating a Cosa cloud thermostat monitoring integration for Home Assistant. Physical writes are disabled by default; it is not a supported heating controller. No public window-sensor configuration UI. Apache-2.0.
+Use for monitoring a Cosa cloud thermostat in Home Assistant. Sign in with your own Cosa account. Apache-2.0.
 
 ## Documentation
 
